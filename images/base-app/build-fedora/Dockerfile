@@ -59,6 +59,7 @@ COPY configs /cfg
 COPY --chmod=777 scripts/init-gamescope.sh /etc/cont-init.d/init-gamescope.sh
 COPY --chmod=777 scripts/launch-comp.sh /opt/gow/launch-comp.sh
 COPY --chmod=777 scripts/startup.sh /opt/gow/startup.sh
+COPY --chmod=777 scripts/steam-fullscreen-watch.sh /opt/gow/steam-fullscreen-watch.sh
 COPY --from=sdl-jstest-builder /sdl-jstest/build/sdl2-jstest /usr/local/bin/sdl2-jstest
 
 # Fix Sway cap_sys_nice=ep

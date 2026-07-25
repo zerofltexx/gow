@@ -112,5 +112,10 @@ for_window [class="steam_app_.*"] fullscreen enabled
 # Force ES-DE to start windowed
 for_window [class="es-de"] fullscreen disabled
 
+# Steam drops its own fullscreen when it launches a game and does not restore it
+# on exit, and Sway has no restore-previous-fullscreen. Put Big Picture back to
+# fullscreen once the game window closes.
+exec /opt/gow/steam-fullscreen-watch.sh
+
 # Need to autostart something after this line, for example:
 # see: launch-comp.sh
