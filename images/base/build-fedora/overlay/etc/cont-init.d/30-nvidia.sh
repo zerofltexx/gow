@@ -74,7 +74,10 @@ else
       }' > /usr/share/glvnd/egl_vendor.d/10_nvidia.json
     fi
 
-    if [ ! -f /usr/share/vulkan/icd.d/nvidia_icd.json ]; then
+    # The toolkit usually provides the ICD already (in /etc/vulkan/icd.d with CDI). A second
+    # copy makes the Vulkan loader list the GPU twice, so only write one if none exists.
+    if ! compgen -G '/etc/vulkan/icd.d/nvidia*.json' >/dev/null \
+      && ! compgen -G '/usr/share/vulkan/icd.d/nvidia*.json' >/dev/null; then
         gow_log "Creating json nvidia_icd.json file"
         mkdir -p /usr/share/vulkan/icd.d/
         echo '{
